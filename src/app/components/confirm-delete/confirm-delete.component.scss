@@ -1,0 +1,22 @@
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+ion-button {
+  min-width: 120px;
+}
+
+/* 🔴 Fuerza el botón de eliminar a verse rojo con texto blanco */
+.danger-btn {
+  /* Ionic theme-safe overrides */
+background: rgb(120, 20, 20);
+}
+p{
+  text-align: center;
+  text-decoration:dotted;
+  font-weight: 700;
+}
+

@@ -1,0 +1,8 @@
+<input type="file" accept="image/*" (change)="pickFile($event)" hidden #file>
+
+<ion-button fill="outline" (click)="file.click()">
+  <ion-icon name="camera-outline" slot="start"></ion-icon>
+  Fotografía
+</ion-button>
+
+<ion-img *ngIf="preview" [src]="preview" alt="Previsualización" class="mini"></ion-img>

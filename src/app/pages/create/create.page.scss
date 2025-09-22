@@ -1,0 +1,145 @@
+/* ---------- Layout tarjeta ---------- */
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: 16px;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+.form-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  color: #1f1f1f;
+}
+
+/* ---------- Campos ---------- */
+.field {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field ion-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.field ion-input,
+.field ion-textarea {
+  --background: #fff;
+  --color: #1a1a1a;
+  --placeholder-color: #888;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  border: 1px solid rgba(0,0,0,.20);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.field ion-textarea::part(textarea) {
+  min-height: 110px;
+  line-height: 1.4;
+}
+
+/* Errores y contador */
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.hint {
+  margin-top: 6px;
+  line-height: 1.2;
+}
+.hint.error small {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.counter {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* ---------- Foto centrada ---------- */
+app-photo-capture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+app-photo-capture ion-button {
+  margin: 0 auto;
+  --border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+app-photo-capture .mini,
+app-photo-capture ion-img.mini {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+/* ---------- Botones ---------- */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.button-group ion-button {
+  width: auto;
+  min-width: 240px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* Botón CREAR sólido y visible (resistente a temas globales) */
+.button-group .btn-primary {
+  --background: #4c8dff !important;
+  --color: #fff !important;
+  --border-color: transparent !important;
+  --ripple-color: rgba(255,255,255,.3);
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.button-group .btn-primary[disabled] {
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* Botón outline bonito */
+.button-group ion-button[fill="outline"] {
+  --border-color: #3867ff;
+  --color: #3867ff;
+  --background: #fff;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}

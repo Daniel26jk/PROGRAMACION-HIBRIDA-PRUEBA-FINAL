@@ -1,0 +1,19 @@
+/* Altura completa */
+html, body, ion-app {
+  height: 100%;
+  margin: 0;
+}
+
+/* Padding global para ion-content */
+ion-content {
+  position: relative;
+  --padding-top: 16px;
+  --padding-end: 16px;
+  --padding-bottom: 16px;
+  --padding-start: 16px;
+}
+
+/* (opcional) redondeo y estética básica */
+ion-card {
+  border-radius: 12px;
+}

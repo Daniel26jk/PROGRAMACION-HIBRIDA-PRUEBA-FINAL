@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close(false)">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <p>{{ message }}</p>
+  <div class="actions">
+    <ion-button color="medium" fill="outline" (click)="close(false)">
+      Cancelar
+    </ion-button>
+
+    <!-- Forzamos rojo sólido -->
+    <ion-button class="danger-btn" color="danger" fill="solid" (click)="close(true)">
+      Eliminar
+    </ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis publicaciones</ion-title>
+
+    <ion-buttons slot="end">
+      <!-- sin routerLink; solo click programático -->
+<ion-button id="btn-go-create" type="button" (click)="debugClick()">
+  IR A CREAR
+</ion-button>
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <div *ngIf="postsSvc.posts().length === 0; else grid" class="empty">
+    <p>No tienes publicaciones aún. ¡Crea la primera!</p>
+    <ion-button type="button" (click)="goToCreate()">Crear aviso</ion-button>
+  </div>S
+
+  <ng-template #grid>
+    <div class="grid">
+      <div class="tile" *ngFor="let p of posts">
+        <ion-img *ngIf="p.photoDataUrl; else ph" [src]="p.photoDataUrl" alt="Foto" class="thumb"></ion-img>
+        <ng-template #ph><div class="thumb placeholder">Sin foto</div></ng-template>
+
+        <h3 class="title">{{ p.title }}</h3>
+        <p class="desc">{{ p.description }}</p>
+        <small class="date">{{ p.createdAt | dateFriendly }}</small>
+
+        <div class="row">
+          <ion-button size="small" fill="outline" color="danger" (click)="confirmDelete(p.id)">
+            Eliminar
+          </ion-button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>
+

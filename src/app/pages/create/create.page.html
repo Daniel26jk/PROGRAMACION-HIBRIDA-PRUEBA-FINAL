@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-container">
+    <div class="form-card">
+      <h2 class="form-title">Nueva publicación</h2>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <!-- Campo: Título -->
+        <div class="field">
+          <ion-label position="stacked">Título *</ion-label>
+          <ion-input
+            formControlName="title"
+            placeholder="Ej: Mascota perdida"
+            autocomplete="off">
+          </ion-input>
+
+          <!-- Mensajes de error -->
+          <div class="hint error" *ngIf="titleCtrl.touched && titleCtrl.invalid">
+            <small *ngIf="titleCtrl.errors?.['required']">El título es obligatorio.</small>
+            <small *ngIf="titleCtrl.errors?.['minlength']">
+              Te faltan {{ TITLE_MIN - (titleCtrl.value?.length || 0) }} caracteres.
+            </small>
+          </div>
+        </div>
+
+        <!-- Campo: Descripción -->
+        <div class="field">
+          <ion-label position="stacked">Descripción *</ion-label>
+          <ion-textarea
+            formControlName="description"
+            autoGrow="true"
+            placeholder="Ej: Perrito salchicha perdido en esquina Manuel Montt con los Olivos...">
+          </ion-textarea>
+
+          <!-- Error + contador -->
+          <div class="row-between">
+            <div class="hint error" *ngIf="descCtrl.touched && descCtrl.invalid">
+              <small *ngIf="descCtrl.errors?.['required']">La descripción es obligatoria.</small>
+              <small *ngIf="descCtrl.errors?.['minlength']">
+                Te faltan {{ DESC_MIN - (descCtrl.value?.length || 0) }} caracteres.
+              </small>
+            </div>
+            <small class="counter">{{ (descCtrl.value?.length || 0) }}/{{ DESC_MIN }}</small>
+          </div>
+        </div>
+
+        <!-- Botón foto + miniatura (lo maneja el componente) -->
+        <app-photo-capture (photo)="onPhoto($event)"></app-photo-capture>
+
+        <!-- Botones -->
+        <div class="button-group">
+          <ion-button
+            class="btn-primary"
+            type="submit"
+            fill="solid"
+            [disabled]="form.invalid">
+            CREAR
+          </ion-button>
+
+          <ion-button type="button" fill="outline" (click)="cancel()">
+            VOLVER AL INICIO
+          </ion-button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ion-content>

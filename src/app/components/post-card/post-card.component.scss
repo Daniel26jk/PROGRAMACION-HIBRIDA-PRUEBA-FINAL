@@ -1,0 +1,22 @@
+.date {
+  opacity: .8;
+}
+
+.desc {
+  white-space: pre-wrap;
+  margin-bottom: .75rem;
+}
+
+ion-img {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: .5rem 0 1rem;
+  max-height: 160px;
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  gap: .5rem;
+  justify-content: flex-end;
+}
